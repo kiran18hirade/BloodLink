@@ -52,5 +52,5 @@ Frontend: http://localhost:5173
 - Inventory is entered by organizations and may become stale. The UI displays the last-updated timestamp; users must call the organization to confirm availability.
 - Blood group matching in this MVP is a discovery filter only. It does not establish transfusion compatibility or donor eligibility. Qualified medical staff must make those decisions.
 - Individual users cannot publish donor-facing requests. They can view verified organizations and submit private enquiries. Only verified organizations can publish donor requests.
-- Organization directory currently filters by city; true distance-based nearby search needs verified latitude/longitude capture and a $near geospatial query. The models already define GeoJSON location fields and 2dsphere indexes as a foundation.
+- Organization registration can optionally capture one browser location fix with the Geolocation API. Verified organizations with saved GeoJSON locations appear in distance-sorted nearby searches (5, 10, 25 or 50 km); city search remains available when location access is denied or unavailable.
 - For production: add email/phone verification, private document storage and review, secure admin provisioning, stricter request validation, automated tests, audit retention, monitoring, inventory batch/expiry tracking, and compliance/security review.
